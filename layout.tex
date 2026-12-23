@@ -1,0 +1,253 @@
+%% -*- mode: latex; coding: utf-8 -*-
+%%
+%% layout.tex: style for a small "phone-screen" Nepali book on the memoir
+%% class. Build with XeLaTeX. Loaded by gunaratnamala.tex with
+%% \input{layout.tex}, right after \documentclass[oneside,11pt]{memoir}.
+%%
+%% Page numbering: front matter in roman (i, ii, ...). Put \mainmatter
+%% before the first \part: the part page stays roman, and arabic numbering
+%% (in Devanagari digits) restarts at 1 on the first chapter after it.
+%%
+%% To build a draft (red notes shown, "do not circulate" on the last page),
+%% put \def\draft{} before \input{layout.tex}.
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page geometry: a narrow page that reads well on a phone
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\setstocksize{170mm}{95mm}
+\settrimmedsize{\stockheight}{\stockwidth}{*}
+\settrims{0pt}{0pt}
+\setlrmarginsandblock{6mm}{6mm}{*}
+\setulmarginsandblock{11mm}{8mm}{*}
+\setheadfoot{\baselineskip}{6mm}
+\setheaderspaces{*}{3mm}{*}
+\setmarginnotes{2mm}{2mm}{1em}
+\checkandfixthelayout
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8ex plus 0.3ex minus 0.2ex}
+% Nepali has no hyphenation patterns: allow more stretch in the narrow column
+\setlength{\emergencystretch}{4em}
+\tolerance=2000
+\raggedbottom
+
+% Extra room for Devanagari vowel signs above and below the line
+\setSingleSpace{1.15}
+\SingleSpacing
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Language and fonts (XeLaTeX)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Nepali only. maparabic: \arabic (page, chapter, part numbers) prints
+% Devanagari digits.
+\usepackage{babel}
+\babelprovide[import, main, maparabic]{nepali}
+% Babel's Nepali locale has no heading names: set them here
+\setlocalecaption{nepali}{contents}{विषयसूची}
+\setlocalecaption{nepali}{part}{भाग}
+\setlocalecaption{nepali}{chapter}{अध्याय}
+
+% Vesper Libre covers both Devanagari and Latin (URLs, names).
+% No italic or small caps exist in it, and none are used in this layout.
+\babelfont{rm}[BoldFont={Vesper Libre Bold}]{Vesper Libre}
+% Medium weight: part and chapter titles, \emph
+\babelfont{hd}{Vesper Libre Medium}
+
+% \emph prints in the medium weight (no italics)
+\DeclareTextFontCommand{\emph}{\hdfamily}
+
+\usepackage{graphicx}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Colors
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{xcolor}
+
+\definecolor{accent}{HTML}{5C3317}   % dark brown: titles, rules, links
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Headings and page styles
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Parts: centered, on a page of their own
+\renewcommand{\thepart}{\arabic{part}}   % भाग १, not भाग I
+\renewcommand{\partnamefont}{\normalfont\large\color{accent}}
+\renewcommand{\partnumfont}{\normalfont\large\color{accent}}
+\renewcommand{\parttitlefont}{\normalfont\hdfamily\Huge\color{accent}}
+
+% Chapters: small label and number above the title, thin rule below
+\makechapterstyle{phone}{%
+  \setlength{\beforechapskip}{0pt}
+  \setlength{\midchapskip}{1ex}
+  \setlength{\afterchapskip}{3ex}
+  \renewcommand{\chapnamefont}{\normalfont\normalsize\color{accent}}
+  \renewcommand{\chapnumfont}{\chapnamefont}
+  \renewcommand{\chaptitlefont}{\normalfont\hdfamily\LARGE\color{accent}\raggedright}
+  \renewcommand{\printchaptername}{\chapnamefont\@chapapp}
+  \renewcommand{\chapternamenum}{~}
+  \renewcommand{\printchapternum}{\chapnumfont\thechapter}
+  \renewcommand{\afterchapternum}{\par\nobreak\vskip\midchapskip}
+  \renewcommand{\printchapternonum}{\vphantom{\chapnumfont 1}\par\nobreak\vskip\midchapskip}
+  \renewcommand{\printchaptertitle}[1]{%
+    \chaptitlefont ##1\par\nobreak\vskip 0.8ex%
+    {\color{accent}\hrule height 0.6pt}}
+}
+\chapterstyle{phone}
+
+\setsecheadstyle{\normalfont\large\bfseries\raggedright}
+\setsubsecheadstyle{\normalfont\normalsize\bfseries\raggedright}
+\setsubsubsecheadstyle{\normalfont\normalsize\hdfamily\raggedright}
+\setbeforesecskip{-2.5ex plus -0.5ex minus -0.2ex}
+\setaftersecskip{1ex plus 0.2ex}
+\setsecnumdepth{subsection}
+\settocdepth{section}
+
+% Header: chapter title on the left, page number on the right
+\makepagestyle{phone}
+\makeevenhead{phone}{\footnotesize\leftmark}{}{\footnotesize\thepage}
+\makeoddhead{phone}{\footnotesize\leftmark}{}{\footnotesize\thepage}
+\makeheadrule{phone}{\textwidth}{0.3pt}
+\makepsmarks{phone}{%
+  \createmark{chapter}{left}{nonumber}{}{}
+  \createplainmark{toc}{left}{\contentsname}
+}
+\nouppercaseheads
+\pagestyle{phone}
+
+% Unnumbered chapters (\chapter*{...}) also set the running header
+\apptocmd{\@schapter}{\markboth{#1}{#1}}{}{\PackageWarningNoLine{layout}{Could not patch \string\chapter*}}
+
+% Chapter opening pages: page number only, at the bottom
+\makepagestyle{chapter}
+\makeoddfoot{chapter}{}{\footnotesize\thepage}{}
+\makeevenfoot{chapter}{}{\footnotesize\thepage}{}
+\aliaspagestyle{part}{empty}
+
+% Lists: tighter than the defaults
+\tightlists
+\firmlists
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page numbering: roman front matter, arabic from the first main chapter
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagenumbering{roman}
+
+% \mainmatter turns on chapter numbering but keeps roman page numbers, so
+% the part page that follows is still front matter. The first \chapter
+% after it restarts the page count at 1.
+\newif\if@firstmainchapter
+\renewcommand{\mainmatter}{%
+  \clearpage\@mainmattertrue\global\@firstmainchaptertrue}
+\pretocmd{\chapter}{%
+  \if@firstmainchapter
+    \clearpage\pagenumbering{arabic}\global\@firstmainchapterfalse
+  \fi}{}{\PackageWarningNoLine{layout}{Could not patch \string\chapter}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Verse: \begin{padya} ... \end{padya}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% One line of verse per source line, ended with \\. A blank line starts a
+% new stanza. A \\ before a blank line or before \end{padya} is ignored,
+% so stanzas get even spacing either way. A stanza is never split across
+% pages.
+%
+% Long lines: a verse line is kept on one line by tightening its word
+% spaces, down to \padyashrink of their normal width. The font size never
+% changes. Only if that is not enough does the line wrap (check the PDF).
+\newlength{\padyaindent}\setlength{\padyaindent}{0pt}   % left indent (0: flush with chapter titles)
+\newlength{\padyaskip}\setlength{\padyaskip}{1.5ex plus 0.5ex}  % between stanzas
+\newcommand{\padyashrink}{0.5}   % word spaces may shrink to 50% of normal
+\newcommand{\padyabreakpenalty}{5000}  % cost of wrapping inside a verse line
+
+\begingroup
+\catcode`\ =\active%
+\gdef\padya@activespace{\catcode`\ =\active\def {\padya@space}}%
+\endgroup
+
+% A word space inside a verse line: shrinkable, and a poor place to break
+\def\padya@space{\ifhmode\unskip\penalty\padyabreakpenalty\relax\hskip\spaceskip\fi}
+
+\newenvironment{padya}{%
+  \par\addvspace{1ex}%
+  \raggedright
+  \setlength{\leftskip}{\padyaindent}%
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{\padyaskip}%
+  \frenchspacing
+  \spaceskip=\fontdimen2\font plus \fontdimen3\font
+    minus \dimexpr\fontdimen2\font-\padyashrink\fontdimen2\font\relax
+  \interlinepenalty=10000
+  \let\\\padya@cr
+  \padya@activespace
+}{\par\addvspace{1ex}}
+
+% \\ = new line in the same stanza (\newline, so the stanza stays one
+% paragraph and is not split across pages)
+\def\padya@cr{\@ifnextchar\par{}{\@ifnextchar\end{}{\@normalcr}}}
+
+% \padyanum{।।१।।}: verse number pushed to the right edge of its line.
+% (fill beats the ragged-right fil glue, so it goes all the way right.)
+% If the line is too long even with tight spaces, the number moves to its
+% own line, right-aligned, rather than a word of the verse wrapping.
+\newcommand{\padyanumpenalty}{1000}
+\newcommand{\padyanum}[1]{\unskip\penalty\padyanumpenalty\relax\hspace*{0.75em plus 1fill}#1}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Zero-width joiner / non-joiner
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \zwj: U+200D, e.g. र्\zwj{}य gives the eyelash ra (र्‍य).
+% \zwnj: U+200C, e.g. क्\zwnj{}ष keeps a visible halant (क्‌ष).
+% Write them with {} as shown: inside padya a space after the command is
+% printed as a real space.
+\newcommand{\zwj}{^^^^200d}
+\newcommand{\zwnj}{^^^^200c}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Key terms, dates and draft notes
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \keyterm{text}: highlight a term (the optional argument is accepted and
+% ignored, so older text still compiles)
+\newcommand{\keyterm}[2][]{\emph{#2}}
+
+% \dotdate\today prints the date as २०२६.१२.२२
+\newcommand{\dotdate}{%
+  \def\today{\@arabic\year.\ifnum\month<10 \@arabic0\fi\@arabic\month.%
+    \ifnum\day<10 \@arabic0\fi\@arabic\day}}
+
+% \draftnote{...}: a red note in drafts, nothing in the final book.
+% \checknbdrafts (at the end) reports how many notes are left.
+\newcounter{nbdrafts}
+\ifdefined\draft
+  \newcommand{\draftnote}[1]{\stepcounter{nbdrafts}{\color{red}[#1]}}
+\else
+  \newcommand{\draftnote}[1]{\stepcounter{nbdrafts}}
+\fi
+\newcommand{\checknbdrafts}{%
+  \ifnum\value{nbdrafts}>0
+    \PackageWarningNoLine{layout}{\thenbdrafts\space draft note(s) left in the text}%
+  \fi}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Links (loaded last)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  citecolor=accent,
+  urlcolor=accent,
+  bookmarksnumbered=true,
+  pdfstartview=FitH,
+}
+
+\makeatother

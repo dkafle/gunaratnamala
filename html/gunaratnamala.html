@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गुणरत्नमाला</title>
+<style>
+@font-face { font-family: "Vesper Libre"; src: url("fonts/VesperLibre-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Vesper Libre"; src: url("fonts/VesperLibre-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Vesper Libre"; src: url("fonts/VesperLibre-Bold.ttf"); font-weight: 700; }
+:root { --accent: #5C3317; }
+* { box-sizing: border-box; }
+html { font-size: clamp(14px, 3.9vw, 18px); }   /* ~16px on a phone: verse lines fit like the PDF */
+body { margin: 0; background: #faf8f5; color: #1a1a1a;
+       font-family: "Vesper Libre", serif; line-height: 1.6; }
+main { max-width: 34rem; margin: 0 auto; padding: 0 .9rem 4rem; background: #fff;
+       box-shadow: 0 0 1.5rem rgba(0,0,0,.06); }
+a { color: var(--accent); }
+p { margin: 0 0 .7em; }
+.page { padding: 2.5rem 0; border-bottom: 1px solid #eee; }
+.page.cover { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+              padding: 2rem 0; }
+.cover .center { flex: 1; display: flex; flex-direction: column; }
+.center { text-align: center; }
+.right { text-align: right; }
+.stretch { flex-basis: 1.5rem; }
+.spread { display: flex; justify-content: space-between; gap: .5em; margin-top: .3em; }
+.figure { display: block; max-width: 100%; height: 40vh; margin: 0 auto; object-fit: contain; }
+.hd { font-weight: 500; }
+.bold { font-weight: 700; }
+.huge { font-size: 2.2em; line-height: 1.3; }
+.large { font-size: 1.4em; }
+.small { font-size: .8em; }
+.accent { color: var(--accent); }
+.draft { color: red; }
+.part { text-align: center; padding: 4rem 0 3rem; }
+.part-label { color: var(--accent); }
+.part-title { color: var(--accent); font-weight: 500; font-size: 2.2rem; margin: .3em 0 0; }
+.chapter { margin-top: 3rem; }
+.chapter-label { color: var(--accent); font-size: .9rem; }
+.chapter-title { color: var(--accent); font-weight: 500; font-size: 1.7rem; margin: .1em 0 .8em;
+                 padding-bottom: .25em; border-bottom: 1.5px solid var(--accent); }
+.section { font-weight: 700; font-size: 1.1rem; margin: 1.6em 0 .5em; }
+.secnum { margin-right: .8em; }
+.padya { margin: 1em 0; }
+.stanza { margin-bottom: 1.1em; }
+.line { padding-left: 1.5em; text-indent: -1.5em; }
+.line.numbered { display: flex; align-items: baseline; gap: .75em; }
+.line.numbered .text { flex: 1; }
+.num { white-space: nowrap; text-indent: 0; }
+.toc ul { list-style: none; padding: 0; margin: 0; }
+.toc li { margin: .35em 0; }
+.toc a { text-decoration: none; }
+.toc-part { margin-top: 1em !important; font-weight: 700; }
+.toc-chapter { font-weight: 700; }
+.toc-section { padding-left: 2.2em; font-size: .92em; }
+.tocnum { display: inline-block; min-width: 2.2em; }
+.toc-part .tocnum { min-width: 0; margin-right: .8em; }
+</style>
+</head>
+<body>
+<main>
+<section class="page cover">
+<div class="center"><p>जयतु श्री सरस्वती माता <br> नमो ब्रह्ममण्यदेवाय गोब्राह्मणहिताय च। <br> जगद्धिताय कृष्णाय गोविन्दाय नमो नमः॥</p>
+<div class="stretch" style="flex-grow:1"></div>
+<p><span class="hd accent huge">गुण-रत्नमाला</span></p>
+<div class="stretch" style="flex-grow:1"></div>
+<img class="figure" src="krishna-gray.png" alt="">
+<div class="stretch" style="flex-grow:1"></div>
+<p>लेखक औ प्रकाशक<br> <span style="font-size:1.27em">पण्डित श्री जगन्नाथ उपाध्याय गुरागाञी</span> <br> यो पुस्तक अरुले छपाउन पाउने छैन</p>
+<div class="spread"><span>तृतीयबार २०००</span><span>•</span><span>सम्वत् २००८</span><span>•</span><span>मोल १२-००</span></div></div>
+</section>
+<section class="page">
+<div class="stretch" style="flex-grow:1.25"></div>
+<p>यो ई-पुस्तक मोबाइल फोनमा पढ्न मिल्ने गरी तयार गरिएको छ।</p>
+<div class="stretch" style="flex-grow:1"></div>
+<div class="right"><p><span class="small">बिटा-२०२६.१२.२२</span></p></div>
+</section>
+<section class="page">
+<nav class="toc"><h2 class="chapter-title">विषयसूची</h2><ul><li class="toc-chapter"><a href="#front-1">भूमिका</a></li><li class="toc-part"><a href="#part-1">भाग <span class="tocnum">१</span>पहिलो खण्ड</a></li><li class="toc-chapter"><a href="#ch-1"><span class="tocnum">१</span>मनुष्य-जन्म</a></li><li class="toc-section"><a href="#sec-1-1"><span class="tocnum">१.१</span>यस शरीरले जे चितायो सो पाइन्छ</a></li><li class="toc-section"><a href="#sec-1-2"><span class="tocnum">१.२</span>हाम्रा इन्द्रियहरूमा विचित्र शक्ति छन्</a></li><li class="toc-section"><a href="#sec-1-3"><span class="tocnum">१.३</span>ऐश्वर्य को मूल पुरुषार्थ हो</a></li><li class="toc-section"><a href="#sec-1-4"><span class="tocnum">१.४</span>हाम्रा पुर्खा</a></li><li class="toc-section"><a href="#sec-1-5"><span class="tocnum">१.५</span>उनको र हाम्रो समयपनि एक समान हो</a></li><li class="toc-section"><a href="#sec-1-6"><span class="tocnum">१.६</span>उनलाई पनि खानु-लाउनु हाम्रो झैं पर्थ्यो</a></li><li class="toc-section"><a href="#sec-1-7"><span class="tocnum">१.७</span>उनका गुण</a></li><li class="toc-section"><a href="#sec-1-8"><span class="tocnum">१.८</span>ती गुण सिके हामी पनि उस्तै हुन सक्नेछौं</a></li><li class="toc-section"><a href="#sec-1-9"><span class="tocnum">१.९</span>अठ्ठाइस विद्याको महिमा</a></li><li class="toc-chapter"><a href="#ch-2"><span class="tocnum">२</span>चर्पट मञ्जरी</a></li><li class="toc-chapter"><a href="#ch-3"><span class="tocnum">३</span>दशावतार स्तुति</a></li><li class="toc-chapter"><a href="#ch-4"><span class="tocnum">४</span>मनुष्य-जन्म</a></li><li class="toc-section"><a href="#sec-4-1"><span class="tocnum">४.१</span>यस शरीरले जे चितायो सो पाइन्छ</a></li><li class="toc-section"><a href="#sec-4-2"><span class="tocnum">४.२</span>हाम्रा इन्द्रियहरूमा विचित्र शक्ति छन्</a></li><li class="toc-section"><a href="#sec-4-3"><span class="tocnum">४.३</span>ऐश्वर्य को मूल पुरुषार्थ हो</a></li><li class="toc-section"><a href="#sec-4-4"><span class="tocnum">४.४</span>हाम्रा पुर्खा</a></li><li class="toc-section"><a href="#sec-4-5"><span class="tocnum">४.५</span>उनको र हाम्रो समयपनि एक समान हो</a></li><li class="toc-section"><a href="#sec-4-6"><span class="tocnum">४.६</span>उनलाई पनि खानु-लाउनु हाम्रो झैं पर्थ्यो</a></li><li class="toc-section"><a href="#sec-4-7"><span class="tocnum">४.७</span>उनका गुण</a></li><li class="toc-section"><a href="#sec-4-8"><span class="tocnum">४.८</span>ती गुण सिके हामी पनि उस्तै हुन सक्नेछौं</a></li><li class="toc-section"><a href="#sec-4-9"><span class="tocnum">४.९</span>अठ्ठाइस विद्याको महिमा</a></li><li class="toc-chapter"><a href="#ch-5"><span class="tocnum">५</span>आलस्यका दोष</a></li><li class="toc-chapter"><a href="#ch-6"><span class="tocnum">६</span>प्रश्न उत्तर</a></li><li class="toc-chapter"><a href="#ch-7"><span class="tocnum">७</span>ईश्वर-भरोसा भजन</a></li></ul></nav>
+<header class="chapter" id="front-1"><div class="chapter-label">&nbsp;</div><h2 class="chapter-title">भूमिका</h2></header>
+<p>यो अनुच्छेद नमूना पाठ हो। पुस्तकको वास्तविक सामग्री तयार भएपछि यसलाई हटाउनुहोस्। यहाँ लेखिएका वाक्यहरूले पृष्ठको बनावट, अक्षरको आकार र पङ्क्तिबीचको दूरी कस्तो देखिन्छ भनेर जाँच्न मद्दत गर्छन्। देवनागरी लिपिका मात्रा, रेफ र संयुक्त अक्षरहरू जस्तै क्ष, त्र, ज्ञ, द्ध, श्र, ह्म र र्‍य ठीकसँग देखिए कि देखिएनन् भनेर पनि यहीँ हेर्न सकिन्छ।</p>
+<p>यो अनुच्छेद नमूना पाठ हो। पुस्तकको वास्तविक सामग्री तयार भएपछि यसलाई हटाउनुहोस्। यहाँ लेखिएका वाक्यहरूले पृष्ठको बनावट, अक्षरको आकार र पङ्क्तिबीचको दूरी कस्तो देखिन्छ भनेर जाँच्न मद्दत गर्छन्। देवनागरी लिपिका मात्रा, रेफ र संयुक्त अक्षरहरू जस्तै क्ष, त्र, ज्ञ, द्ध, श्र, ह्म र र्‍य ठीकसँग देखिए कि देखिएनन् भनेर पनि यहीँ हेर्न सकिन्छ।</p>
+<section class="part" id="part-1"><div class="part-label">भाग १</div><h1 class="part-title">पहिलो खण्ड</h1></section>
+<header class="chapter" id="ch-1"><div class="chapter-label">अध्याय १</div><h2 class="chapter-title">मनुष्य-जन्म</h2></header>
+<div class="padya"><div class="stanza"><div class="line"><span class="text">डुब्दै गर्भ र कुम्भिपाकहरुमा हर्दम् उभिण्ढा मुख।</span></div><div class="line"><span class="text">भोग्दै कीट-पतङ्ग-पक्षि-पशुका चौरासी लाखौं दुःख।।</span></div><div class="line"><span class="text">ऐल्हे बल्ल मनुष्य भैकन यहाँ जन्मी रहेछौं हरे!</span></div><div class="line"><span class="text">यस बेला पुरुषार्थ केहि नगरे पर्नेछ धोका भरे।।</span></div></div>
+<h3 class="section" id="sec-1-1"><span class="secnum">१.१</span>यस शरीरले जे चितायो सो पाइन्छ</h3>
+<div class="stanza"><div class="line"><span class="text">श्रीनारायणको दया हुन नगै, सतपुण्य धेरै नभै,</span></div><div class="line"><span class="text">यस्तो मानिस देह यो जगतमा पाइन्न भाग्यै नभै।</span></div><div class="line"><span class="text">श्रीचिन्तामणि झैं र कल्पतरु झैं श्रीकामदा धेनु झैं,</span></div><div class="line"><span class="text">मनपर्दा सुख हातलाुन पनी सक्नेछ यस्ले सधैं।।</span></div></div>
+<h3 class="section" id="sec-1-2"><span class="secnum">१.२</span>हाम्रा इन्द्रियहरूमा विचित्र शक्ति छन्</h3>
+<div class="stanza"><div class="line"><span class="text">जिभ्रो कान र नाक लोचन त्वचा छन् पाँच बुद्धीन्द्रिय,</span></div><div class="line"><span class="text">बोली हात र पाउ आदि यसमा छन् पाँच कर्मेन्द्रिय।</span></div><div class="line"><span class="text">जे-जे चित्त चिताउँछ प्रिय कुरा सो-सो तुरुन्तै पुरा,</span></div><div class="line"><span class="text">र्दैछन् सब यी दशेन्द्रिय भने क्या हो नपुग्दो कुरा।।</span></div></div>
+<h3 class="section" id="sec-1-3"><span class="secnum">१.३</span>ऐश्वर्य को मूल पुरुषार्थ हो</h3>
+<div class="stanza"><div class="line"><span class="text">कर्मैले गतिला, चलाख, रसिला छन् आज मानी धनी।</span></div><div class="line"><span class="text">योगी, सिद्ध सिपालु, शूर पनि छन् ती वीर नामी गुणी।।</span></div><div class="line"><span class="text">क्क्रर्मैले, सुस्राज इन्द्र बनिए द्यौता बने कर्मले।</span></div><div class="line"><span class="text">सारालोक समाल्न शक्ति, झरिला कर्मै गरींदा मिले।।</span></div></div>
+<h3 class="section" id="sec-1-4"><span class="secnum">१.४</span>हाम्रा पुर्खा</h3>
+<div class="stanza"><div class="line"><span class="text">मान्धाता र भगीरथ, ध्रुव, नल, प्रह्लाद, कुन्तीसुत।</span></div><div class="line"><span class="text">विश्वामित्र, वसिष्ठ, लोमश, मनु, श्रीसन्तनू कश्यप।।</span></div><div class="line"><span class="text">कालीदास, अशोक, भोज, तुलीदास प्रतापादिक।</span></div><div class="line"><span class="text">कर्मैले अझ ती अपम्मरि सरी छन् नामले जीवित।।</span></div></div>
+<h3 class="section" id="sec-1-5"><span class="secnum">१.५</span>उनको र हाम्रो समयपनि एक समान हो</h3>
+<div class="stanza"><div class="line"><span class="text">यस्तै थे उदयास्त घाम जुको यस्तै तिथी बार थे।</span></div><div class="line"><span class="text">यस्तै साँझ बिहान रात दिन थे मैह्ला ऋतु वर्ष थे।।</span></div><div class="line"><span class="text">निद्रा भोक तृषा यसै उनिहरू विद्वान् गुणी बन्दथे।।</span></div></div>
+<h3 class="section" id="sec-1-6"><span class="secnum">१.६</span>उनलाई पनि खानु-लाउनु हाम्रो झैं पर्थ्यो</h3>
+<div class="stanza"><div class="line"><span class="text">जाो घाम झरी बतास र हिलो घूलाहरूका पिर।</span></div><div class="line"><span class="text">निद्रा भोक तृषा सबै दुःख सहे सत्कर्मका खातिर।।</span></div><div class="line"><span class="text">तीभन्दा दुःख हामिलाई पनि छन् छौं सर्वदा व्याकुल।</span></div><div class="line"><span class="text">केले हो उनका सरी तर हरे! पयौंन राम्रो फल।।</span></div></div>
+<h3 class="section" id="sec-1-7"><span class="secnum">१.७</span>उनका गुण</h3>
+<div class="stanza"><div class="line"><span class="text">विद्या भक्ति कला र शील शिपमा आजन्म संलग्न थे।</span></div><div class="line"><span class="text">ज्ञान, क्रोध र लोभ, मोह मदका अत्यन्त ती दूर थे।।</span></div><div class="line"><span class="text">धीरा थे सब वीर थे निपुण थे श्रद्धालु थे शूर थे।</span></div><div class="line"><span class="text">धेरै थे सब वीर थे निपुण थे श्रद्धालु थे शूर थे।।</span></div></div>
+<h3 class="section" id="sec-1-8"><span class="secnum">१.८</span>ती गुण सिके हामी पनि उस्तै हुन सक्नेछौं</h3>
+<div class="stanza"><div class="line"><span class="text">नाती हौ उनका उसै रगतले तैयार हामी भयौं।</span></div><div class="line"><span class="text">पुर्खाकै कुल शील थाम्न उनकै सत्पुत्र भै जन्मियौ।।</span></div><div class="line"><span class="text">उतै शक्ति छ हामिमा पनि सखे! उद्यम् गरेनौ तर,</span></div><div class="line"><span class="text">विद्या शील कला र धर्म गुणले खाली भयौ हे हर!</span></div></div>
+<h3 class="section" id="sec-1-9"><span class="secnum">१.९</span>अठ्ठाइस विद्याको महिमा</h3>
+<div class="stanza"><div class="line"><span class="text">विद्या यै नरको छ रूप भरिलो यै सम्झ गुप्ती धन,</span></div><div class="line"><span class="text">विद्याले सुखभोग मिल्छ सहजै सुध्रिन्छ भित्री मन।</span></div><div class="line"><span class="text">विद्या हो परदेशमा हित सखा दर्वारमा पूजिने,</span></div><div class="line"><span class="text">यस्तो उत्तम रत्न लौ बटुल है! पैसै बिना पाइने।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">राम्रो पार्छ न हारले मुकूटले न स्नानले फूलले,</span></div><div class="line"><span class="text">न श्रीखण्ड सुगन्ध मालिश टिका साबून काकूलले।</span></div><div class="line"><span class="text">साह्रै सुन्दर बन्नु पर्दछ भने बोली सिकौं संस्कृत,</span></div><div class="line"><span class="text">विद्याले बढिजान्छ रूप सजिलै मिल्ला ठुलो इज्जत।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">बाजूबन्द किरीट कुणडल मणी औंठी चुरा हारले।</span></div><div class="line"><span class="text">भोटो कोट कमीज टोपि पगडी वास्कोट सुर्वालले।।</span></div><div class="line"><span class="text">सारा देह सजाइ झल्-झल हुँदै जान्छौ सभामा जब।</span></div><div class="line"><span class="text">बोलेनौ रसिलो उहाँ बसि भने व्यर्थै हुने हो सब।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">पैऱ्हुन् हार किरीट कुणडल मणी औंठी र सिक्री चुरा,</span></div><div class="line"><span class="text">लाउन् कोट र बूट टोप लहँगा बूटा भरेका पुरा।</span></div><div class="line"><span class="text">पाली केश लिई छडी घडि भिरी कस्तै घसुन् अत्तर,</span></div><div class="line"><span class="text">बोल्ने ढङ्ग नभै सभा विच हरे! के भो र नी सुन्दर।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">विद्या सुन्न भनेर कान बनिए के गर्नु ती कुण्डल?</span></div><div class="line"><span class="text">दानै गर्न भनेर हात बनिए, बाला भिरी के फल!</span></div><div class="line"><span class="text">जिब्रो पढ्न र मंत्र जप्न बनियो, न स्वादका खातिर,</span></div><div class="line"><span class="text">यो चोला उपकार गर्न बनियो, श्रृङ्गारमा के छ र?</span></div></div>
+<div class="stanza"><div class="line"><span class="text">अनौठो यो विद्या धन छ जगतैमा नमिलने,</span></div><div class="line"><span class="text">दिंदा बढ्दै जाने कहिं पनि न बाँडे घटि हुने।</span></div><div class="line"><span class="text">पछी नाना जन्मान्तर तक पनी साथ रहने,</span></div><div class="line"><span class="text">अझै यस्तो दीघो धन किन छिटै हात नलिने?</span></div></div>
+<div class="stanza"><div class="line"><span class="text">विपदमा हुनु धीर न आत्तिनु,सुख हुँदा सब माथि दया लिनु।</span></div><div class="line"><span class="text">गनिनु बोल्न सिपालु सभा बिच, सुजन बन्नु परे यति चिह्न छ।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">अल्छ्याई नलिनू उँघी नरहनू निद्रा न धेरै लिनू।</span></div><div class="line"><span class="text">क्वै देखी नडराउनू रिस कतै कैल्यै नउठ्ने हुनू।।</span></div><div class="line"><span class="text">धन्दा झटपट छिन्नु फूर्ति रहनू जुम्सोपना छाड्दिनू,</span></div><div class="line"><span class="text">विध्यामा धनमा पुरा हुनु परे यो बानि हर्दम् लिनू।।</span></div></div></div>
+<header class="chapter" id="ch-2"><div class="chapter-label">अध्याय २</div><h2 class="chapter-title">चर्पट मञ्जरी</h2></header>
+<div class="padya"><div class="stanza"><div class="line"><span class="text">भज नारायण! भज नारायण! भज नारयण! सज्जन हो!</span></div><div class="line"><span class="text">मर्नु छ निश्चय भोलि कि पर्सी यहि सहारा उस दिनको।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">क्षण पल घरि दिन रात विहाना, घरि घरि नाम र भेष विराना।</span></div><div class="line numbered"><span class="text">काल जमाउँछ खेल तमाशा, आयु घटे, तर घट्तिन आशा</span><span class="num">।।१।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">देह छ नाङ्गो अपडा छैनन्, अँजुली बाहिक भाँडा छैनन्।</span></div><div class="line numbered"><span class="text">भिख गरि खान्छन् रुखमनि बस्छन्, तर पनि आशैतिर मन लान्छन्</span><span class="num">।।२।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">जब तक धनको लाउँछ धारो, तब तक सबले मान्छ पियारो।</span></div><div class="line numbered"><span class="text">वृद्ध हुँदा जव बल टुटि जाला, बन्ला घरमै सबको हाला</span><span class="num">।।३।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">कति मुडिंदै छन् कति रँगिदै छन्, कति लट्टाका प्रेमि हुँदै छन्।</span></div><div class="line numbered"><span class="text">तर छन् ज्ञान विना सब अन्धा, भुँडिमै ठिक्क छ सबको धन्धा</span><span class="num">।।४।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">गीता अलिकति जो पढि लिन्छन्, अलिकति गङ्गाजल निलि लिन्छन्।</span></div><div class="line numbered"><span class="text">प्रभुको पूजन जो जन गर्नन्, किन ती यमका वशमा पर्नन्</span><span class="num">।।५।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">देह विचारा गलिगो सारा, लौरो भ पर सर्न सहारा।</span></div><div class="line numbered"><span class="text">केश फुलेका दाँत झरेका, सब छन् आशै तर्फ गिरेका</span><span class="num">।।६।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">खेल्दै बितिगो वाल्य अवस्था, तरुणी तिर गो तरुणावस्था।</span></div><div class="line numbered"><span class="text">वृद्ध भएपछि चिन्ता लेला, हरिकन भजने कुन हो बेला</span><span class="num">।।७।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">अनि पनि जन्मनु अनि पनि मर्नु, अनि पनि गर्भै तिर गै र्गनु।</span></div><div class="line numbered"><span class="text">अब ता प्रभुजी पार लगाऊ, यो भवसागरबाट उठाऊ</span><span class="num">।।८।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">अनि उहि दिउँसो रात र हप्ता,पक्ष र तिथि ऋतु वार घुमन्ता।</span></div><div class="line numbered"><span class="text">मैह्ना अयन र वर्ष उनै छन्, आयु कतर्ने कैंचियिनै हुन्</span><span class="num">।।९।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">यौवन सकिंदाकाम छ ठट्टा,पानि सुकेपछि पोखरि झुट्टा।</span></div><div class="line numbered"><span class="text">धन सकियो तजहान विराना, तत्व जुझेपछि संसार छ टूना</span><span class="num">।।१०।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">हित मित सुत जन तन धन नारी, गोठ र खेत पशू घर बारी।</span></div><div class="line numbered"><span class="text">सब यी जहिंका तहिं रहने छन्, तिमिकन यमले खैंची लिनेछन्</span><span class="num">।।११।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">कसले जगमा मकन पठायो, कति दिन बाँच्नु छ जानु कता हो ?</span></div><div class="line numbered"><span class="text">मनमा गुन यति बात गहीरो, यो सब चक्चकि स्वप्न सरी हो</span><span class="num">।।१२।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">विष्णु सहस्र र गीता गाऊ,प्रभुका पदमा ध्यान लगाऊ।</span></div><div class="line numbered"><span class="text">सज्जन सङ्गति तिर मन देऊ, दुःखी जनको दुःख हरिलेऊ</span><span class="num">।।१३।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">जब तक तनमा प्राण रहन्छन्, तब तक घरमा सोधनि गर्छन्।</span></div><div class="line numbered"><span class="text">प्राण गएपछि पत्नी डर्छे, थर्थरि काम्दै पर पर सर्छे</span><span class="num">।।१४।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">चञ्चल मनका बेग थमाऊ, नश्वर सखमा फस्न नजाऊ।</span></div><div class="line numbered"><span class="text">काम र क्रोध लोभ हटाऊ, ज्ञान र भक्ति विराग बढाऊ</span><span class="num">।।१५।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">सुखका खातिर भग गरिन्छन्, भोग पछी पछि रोग भरिन्छन्।</span></div><div class="line numbered"><span class="text">न त गरि खान्छन् न त मरि जान्छन्, तर पनि पापैतिर मन लान्छन्</span><span class="num">।।१६।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">गङ्गा-सागर काशी घुम्छन्, स्नान र दान व्रत कति गर्छन्।</span></div><div class="line numbered"><span class="text">ज्ञान विना सय जन्म गुजारुन्, मुक्ति हुँदैन र बुद्धि सपारुन्</span><span class="num">।।१७।।</span></div></div></div>
+<header class="chapter" id="ch-3"><div class="chapter-label">अध्याय ३</div><h2 class="chapter-title">दशावतार स्तुति</h2></header>
+<div class="padya"><div class="stanza"><div class="line"><span class="text">माछो कूर्म बँदेल बाघ बनिंदै कैले मगन्ते हुँदै,</span></div><div class="line"><span class="text">क्रोधी जङ्गलि चोर झैं र कहिं ता योगी खुनी झैं हुँदै।</span></div><div class="line"><span class="text">नाना रूप लिंदै, कलङ्क सहँदै भू-भार हर्दा छँदा,</span></div><div class="line"><span class="text">हाम्रा यै मनभित्र नै बसिरहुन् श्रीशेषशायी सदा।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">कैल्यै दुःख कतै नहोस्, सवले राम्रो सुबाटो लिउन्,</span></div><div class="line"><span class="text">बाँचुन्जेल सुखी रहेर पछिता द्यौता सरी भै रहुन्।।</span></div><div class="line"><span class="text">भन्ने चिन्तन ली, रमा र निजको बैकुण्ठ छोडीकन।</span></div><div class="line"><span class="text">नना दुःख उठाउने प्रभुजिमा लागोस हाम्रो मन।।</span></div></div></div>
+<header class="chapter" id="ch-4"><div class="chapter-label">अध्याय ४</div><h2 class="chapter-title">मनुष्य-जन्म</h2></header>
+<div class="padya"><div class="stanza"><div class="line"><span class="text">डुब्दै गर्भ र कुम्भिपाकहरुमा हर्दम् उभिण्ढा मुख।</span></div><div class="line"><span class="text">भोग्दै कीट-पतङ्ग-पक्षि-पशुका चौरासी लाखौं दुःख।।</span></div><div class="line"><span class="text">ऐल्हे बल्ल मनुष्य भैकन यहाँ जन्मी रहेछौं हरे!</span></div><div class="line"><span class="text">यस बेला पुरुषार्थ केहि नगरे पर्नेछ धोका भरे।।</span></div></div>
+<h3 class="section" id="sec-4-1"><span class="secnum">४.१</span>यस शरीरले जे चितायो सो पाइन्छ</h3>
+<div class="stanza"><div class="line"><span class="text">श्रीनारायणको दया हुन नगै, सतपुण्य धेरै नभै,</span></div><div class="line"><span class="text">यस्तो मानिस देह यो जगतमा पाइन्न भाग्यै नभै।</span></div><div class="line"><span class="text">श्रीचिन्तामणि झैं र कल्पतरु झैं श्रीकामदा धेनु झैं,</span></div><div class="line"><span class="text">मनपर्दा सुख हातलाुन पनी सक्नेछ यस्ले सधैं।।</span></div></div>
+<h3 class="section" id="sec-4-2"><span class="secnum">४.२</span>हाम्रा इन्द्रियहरूमा विचित्र शक्ति छन्</h3>
+<div class="stanza"><div class="line"><span class="text">जिभ्रो कान र नाक लोचन त्वचा छन् पाँच बुद्धीन्द्रिय,</span></div><div class="line"><span class="text">बोली हात र पाउ आदि यसमा छन् पाँच कर्मेन्द्रिय।</span></div><div class="line"><span class="text">जे-जे चित्त चिताउँछ प्रिय कुरा सो-सो तुरुन्तै पुरा,</span></div><div class="line"><span class="text">र्दैछन् सब यी दशेन्द्रिय भने क्या हो नपुग्दो कुरा।।</span></div></div>
+<h3 class="section" id="sec-4-3"><span class="secnum">४.३</span>ऐश्वर्य को मूल पुरुषार्थ हो</h3>
+<div class="stanza"><div class="line"><span class="text">कर्मैले गतिला, चलाख, रसिला छन् आज मानी धनी।</span></div><div class="line"><span class="text">योगी, सिद्ध सिपालु, शूर पनि छन् ती वीर नामी गुणी।।</span></div><div class="line"><span class="text">क्क्रर्मैले, सुस्राज इन्द्र बनिए द्यौता बने कर्मले।</span></div><div class="line"><span class="text">सारालोक समाल्न शक्ति, झरिला कर्मै गरींदा मिले।।</span></div></div>
+<h3 class="section" id="sec-4-4"><span class="secnum">४.४</span>हाम्रा पुर्खा</h3>
+<div class="stanza"><div class="line"><span class="text">मान्धाता र भगीरथ, ध्रुव, नल, प्रह्लाद, कुन्तीसुत।</span></div><div class="line"><span class="text">विश्वामित्र, वसिष्ठ, लोमश, मनु, श्रीसन्तनू कश्यप।।</span></div><div class="line"><span class="text">कालीदास, अशोक, भोज, तुलीदास प्रतापादिक।</span></div><div class="line"><span class="text">कर्मैले अझ ती अपम्मरि सरी छन् नामले जीवित।।</span></div></div>
+<h3 class="section" id="sec-4-5"><span class="secnum">४.५</span>उनको र हाम्रो समयपनि एक समान हो</h3>
+<div class="stanza"><div class="line"><span class="text">यस्तै थे उदयास्त घाम जुको यस्तै तिथी बार थे।</span></div><div class="line"><span class="text">यस्तै साँझ बिहान रात दिन थे मैह्ला ऋतु वर्ष थे।।</span></div><div class="line"><span class="text">निद्रा भोक तृषा यसै उनिहरू विद्वान् गुणी बन्दथे।।</span></div></div>
+<h3 class="section" id="sec-4-6"><span class="secnum">४.६</span>उनलाई पनि खानु-लाउनु हाम्रो झैं पर्थ्यो</h3>
+<div class="stanza"><div class="line"><span class="text">जाो घाम झरी बतास र हिलो घूलाहरूका पिर।</span></div><div class="line"><span class="text">निद्रा भोक तृषा सबै दुःख सहे सत्कर्मका खातिर।।</span></div><div class="line"><span class="text">तीभन्दा दुःख हामिलाई पनि छन् छौं सर्वदा व्याकुल।</span></div><div class="line"><span class="text">केले हो उनका सरी तर हरे! पयौंन राम्रो फल।।</span></div></div>
+<h3 class="section" id="sec-4-7"><span class="secnum">४.७</span>उनका गुण</h3>
+<div class="stanza"><div class="line"><span class="text">विद्या भक्ति कला र शील शिपमा आजन्म संलग्न थे।</span></div><div class="line"><span class="text">ज्ञान, क्रोध र लोभ, मोह मदका अत्यन्त ती दूर थे।।</span></div><div class="line"><span class="text">धीरा थे सब वीर थे निपुण थे श्रद्धालु थे शूर थे।</span></div><div class="line"><span class="text">धेरै थे सब वीर थे निपुण थे श्रद्धालु थे शूर थे।।</span></div></div>
+<h3 class="section" id="sec-4-8"><span class="secnum">४.८</span>ती गुण सिके हामी पनि उस्तै हुन सक्नेछौं</h3>
+<div class="stanza"><div class="line"><span class="text">नाती हौ उनका उसै रगतले तैयार हामी भयौं।</span></div><div class="line"><span class="text">पुर्खाकै कुल शील थाम्न उनकै सत्पुत्र भै जन्मियौ।।</span></div><div class="line"><span class="text">उतै शक्ति छ हामिमा पनि सखे! उद्यम् गरेनौ तर,</span></div><div class="line"><span class="text">विद्या शील कला र धर्म गुणले खाली भयौ हे हर!</span></div></div>
+<h3 class="section" id="sec-4-9"><span class="secnum">४.९</span>अठ्ठाइस विद्याको महिमा</h3>
+<div class="stanza"><div class="line"><span class="text">विद्या यै नरको छ रूप भरिलो यै सम्झ गुप्ती धन,</span></div><div class="line"><span class="text">विद्याले सुखभोग मिल्छ सहजै सुध्रिन्छ भित्री मन।</span></div><div class="line"><span class="text">विद्या हो परदेशमा हित सखा दर्वारमा पूजिने,</span></div><div class="line"><span class="text">यस्तो उत्तम रत्न लौ बटुल है! पैसै बिना पाइने।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">राम्रो पार्छ न हारले मुकूटले न स्नानले फूलले,</span></div><div class="line"><span class="text">न श्रीखण्ड सुगन्ध मालिश टिका साबून काकूलले।</span></div><div class="line"><span class="text">साह्रै सुन्दर बन्नु पर्दछ भने बोली सिकौं संस्कृत,</span></div><div class="line"><span class="text">विद्याले बढिजान्छ रूप सजिलै मिल्ला ठुलो इज्जत।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">बाजूबन्द किरीट कुणडल मणी औंठी चुरा हारले।</span></div><div class="line"><span class="text">भोटो कोट कमीज टोपि पगडी वास्कोट सुर्वालले।।</span></div><div class="line"><span class="text">सारा देह सजाइ झल्-झल हुँदै जान्छौ सभामा जब।</span></div><div class="line"><span class="text">बोलेनौ रसिलो उहाँ बसि भने व्यर्थै हुने हो सब।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">पैऱ्हुन् हार किरीट कुणडल मणी औंठी र सिक्री चुरा,</span></div><div class="line"><span class="text">लाउन् कोट र बूट टोप लहँगा बूटा भरेका पुरा।</span></div><div class="line"><span class="text">पाली केश लिई छडी घडि भिरी कस्तै घसुन् अत्तर,</span></div><div class="line"><span class="text">बोल्ने ढङ्ग नभै सभा विच हरे! के भो र नी सुन्दर।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">विद्या सुन्न भनेर कान बनिए के गर्नु ती कुण्डल?</span></div><div class="line"><span class="text">दानै गर्न भनेर हात बनिए, बाला भिरी के फल!</span></div><div class="line"><span class="text">जिब्रो पढ्न र मंत्र जप्न बनियो, न स्वादका खातिर,</span></div><div class="line"><span class="text">यो चोला उपकार गर्न बनियो, श्रृङ्गारमा के छ र?</span></div></div>
+<div class="stanza"><div class="line"><span class="text">अनौठो यो विद्या धन छ जगतैमा नमिलने,</span></div><div class="line"><span class="text">दिंदा बढ्दै जाने कहिं पनि न बाँडे घटि हुने।</span></div><div class="line"><span class="text">पछी नाना जन्मान्तर तक पनी साथ रहने,</span></div><div class="line"><span class="text">अझै यस्तो दीघो धन किन छिटै हात नलिने?</span></div></div>
+<div class="stanza"><div class="line"><span class="text">विपदमा हुनु धीर न आत्तिनु,सुख हुँदा सब माथि दया लिनु।</span></div><div class="line"><span class="text">गनिनु बोल्न सिपालु सभा बिच, सुजन बन्नु परे यति चिह्न छ।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">अल्छ्याई नलिनू उँघी नरहनू निद्रा न धेरै लिनू।</span></div><div class="line"><span class="text">क्वै देखी नडराउनू रिस कतै कैल्यै नउठ्ने हुनू।।</span></div><div class="line"><span class="text">धन्दा झटपट छिन्नु फूर्ति रहनू जुम्सोपना छाड्दिनू,</span></div><div class="line"><span class="text">विध्यामा धनमा पुरा हुनु परे यो बानि हर्दम् लिनू।।</span></div></div></div>
+<header class="chapter" id="ch-5"><div class="chapter-label">अध्याय ५</div><h2 class="chapter-title">आलस्यका दोष</h2></header>
+<div class="padya"><div class="stanza"><div class="line"><span class="text">हे आल्स्य! तँ कप्टि झट्ट पर जा लौ निस्किजा मण्टिजा, ट्याक्कै टिक्न म दिन्न यो शरिरमा, जो काट्नु काटिस् मजा। मैले बल्ल चिन्हें तँलाई, तँ बडो लेथ्रो रछस् दुर्जन! तैंले बल्ल चिन्हें तँलाई, तँ बडो तेथ्रो रछस् दुर्जन! तैंले गर्नु गरिस् सबै बल हरिस् सारा बिगारिस् गुण।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">हेलुम्रा! अघि पढ्नमा लहसिंदा साऱ्है थकेथें र पो, मैन्हा भर बसि मेट् थकाइ त भनी मंजूर दिएँ टिक्न पो। तैंले ता बबुरा! सुटुक्क मन यो आफूतिरै तानिछस्। एकै मास् भरिमा खुसू टुला षड्यन्त्र पो गाँथिछस्।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">पैल्हे ता मन यो थियोसुरसिलो अँटी छिटोनीडर, तेरै सङ्गतिमा परेर अब भो लोते लुते काँतर।। पैले काम बडा-बडा कठिनका थाल्थ्यो र गर्थ्यो पुरा, ऐल्हे थाल्नु त के चिताउन पनी सक्तैन सानै कुरा।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">पैल्हे भाँग, बिडी, तमाखु, मदिरा, गाँजा, चिया, चूरट। चूना-सुर्ती, अफीम, पान यिनको रख्दैनथ्यो लट्पड।। हर्दम् अम्मलमै छ मस्त अब ता छाड्दैन एकै छिन। ए आस्य लुठा! तँ पाजिसित नै चुर्लुम्म डूब्यो मन।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">पैल्हे सागर वा हिमलय पनी जो नाघुँला भन्दथ्यो। ऐल्हे आँगनसम्म नाघ्नु परदा साथी गुहार्ने भयो।। जस्ते यो मुलुकै सुधार्न अघि ता कम्मर कसेको थियो, देखी दुःस्थिति आज, धीर अघिको बन्धन् सबै फुस्कियो।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">धर्मात्मा कहलाउँलाच धन पनी धेरै जमा पारूँला, बाँचुञ्जेल सबै म सोख लिउँला, मुक्ति पछी पाउँला। यी चारै पुरुषार्थ सिद्ध गरूँला, भन्दै थियो यो मन, अल्छ्याई खलका परेर छलमा लाग्यो यसै घोत्लिन।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">जानुन संस्कृत बोलि बोल्न सबले यै मातृ-भाषा बनोस्, चौधै शास्त्र पुरा पढुन् द्विजहरू देशै उज्यालो बनोस्। यस्तो लज्बिज पार्न यत्न करूँला भन्थ्यो अघी जो मन, ऐल्हे त्यै मन अल्छि भकन हरे! लाग्यो यसै लत्रन।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">हे आलस्य! तँ पाजि जा पर छिटो सर्वस्व तैंले हरिस्, उस्ता उत्तम सद्-विचार मनका तैंले त वर्वाद् गरिस्। तैं छस् अल्छि तँ बस्, निदा तँ दिउँसो, तैं पल्टि ए दुश्मन, लुम्रो आफू तँ छस् भनेर दुयै लुम्रो बनीयोस् किन?</span></div></div></div>
+<header class="chapter" id="ch-6"><div class="chapter-label">अध्याय ६</div><h2 class="chapter-title">प्रश्न उत्तर</h2></header>
+<div class="padya"><div class="stanza"><div class="line"><span class="text">त्याग्न योग्य छ के? कुकर्म कुमति दुःसङ्ग निन्दा निन्दा रिस।</span></div><div class="line"><span class="text">लीन योग्य छ के? भला सुजनको शिक्षा र विद्या यश।।</span></div><div class="line"><span class="text">गर्न योग्य छ के? पिता र गुरुमा श्रद्धा र सत्सङ्गति।</span></div><div class="line numbered"><span class="text">दीन योग्य छ के? सुपात्रहरूमा विद्या मती सद्गति</span><span class="num">।।१।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">क्या हो भूषण? शील सत्य र मिठो बोली र विद्या गुण।</span></div><div class="line"><span class="text">क्या हो बन्धन? वासना र ममता पत्नी र मैलो मन।।</span></div><div class="line"><span class="text">क्या हो दुःख? कुबुद्धि मूर्ख हुनु वा संसारमा लुब्धिनु।</span></div><div class="line numbered"><span class="text">क्या हो सौख्य़? विरक्त बन्नु परमात्मा चिन्नु शान्ति लिनु</span><span class="num">।।२।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">क्या हो पथ्य? स्वधर्म, के नरक हो? हर्दम् पराधीनता।</span></div><div class="line"><span class="text">क्या हो दान? नगर्नु लाभ यही हो, के दीन हो? मूर्खता।।</span></div><div class="line"><span class="text">क्या हो इज्जत? क्यै नमाग्नु कहिंगै, के हो? प्रेम हो।</span></div><div class="line numbered"><span class="text">क्या हो अमृत? अर्ति, के छ विष झैं? हेलाँ हुनू सन्तको</span><span class="num">।।३।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">को हो सद्गुरु? जो छ तत्त्व बुझने सत्मार्गमा लाउने।</span></div><div class="line"><span class="text">को हो पण्डित? सत्य वस्तु ढुंढने सत्मार्ग पैल्याउने।।</span></div><div class="line"><span class="text">को हो शूर? नयाँ अगाडि तरुणी देखेर डग्दैन जो।</span></div><div class="line numbered"><span class="text">को हो वीर? लडेर इन्द्रिय जिती मन्लाई पक्रन्छ जो</span><span class="num">।।४।।</span></div></div></div>
+<header class="chapter" id="ch-7"><div class="chapter-label">अध्याय ७</div><h2 class="chapter-title">ईश्वर-भरोसा भजन</h2></header>
+<div class="padya"><div class="stanza"><div class="line"><span class="text">अयि यगदीश्वर! विभु! शिवशङ्कर! करुणासागर! शान्ति म पाऊँ!</span></div><div class="line numbered"><span class="text">प्रभुका चरण म शरण बनाऊँ, प्रभुमै मन यो अचल गराऊँ।</span><span class="num">।।ध्रुवपद।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">तिमि हौ ब्रह्मा विश्व-विधाता, नारायण हौ पालन कर्ता।</span></div><div class="line numbered"><span class="text">तिमि हौ आखिर सद्गति-दाता, साम्ब-सदाशिव! शान्ति म पाऊँ</span><span class="num">।।१।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">धरणी भूधर जलधर धारा, घाम बतास र सागर सारा।</span></div><div class="line numbered"><span class="text">थलचर जलजर ग्रहगण तारा, तिमि हौ सबका शक्ति सहारा ।।</span><span class="num">।।२।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">दिनमणि तिमि भै दिवस बनायौ, रजनीचर भै बीज फिजायौ।</span></div><div class="line numbered"><span class="text">पृथिवी बनि सब चीज उब्जायौ, बादल भैकन वृष्टि गरायौ।।</span><span class="num">।।३।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">चीनी छ ऊखुमा, दूधमा घीऊ, जसरी बोटविषे छन् बीऊ।</span></div><div class="line numbered"><span class="text">उसरी त्रिभुवन जीवन स्वामी, तिमि छौ सबमा अन्तरयामी।।</span><span class="num">।।४।।</span></div></div>
+<div class="stanza"><div class="line"><span class="text">ब्रह्मलगायत भुसुना सम्म, जति छ चराचर त्रिभुवन टम्म।</span></div><div class="line numbered"><span class="text">बीज र बिरुवा सरि समरूप, सब छन् बिभुक अंश-स्वरू।।</span><span class="num">।।५।।</span></div></div></div>
+</section>
+<section class="page">
+<div class="stretch" style="flex-grow:1"></div>
+<p>यो पुस्तक <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons BY-NC-SA 4.0 International License</a> अन्तर्गत उपलब्ध छ।</p>
+<p>ढाँचा: <a href="https://fleuret.org/francois/">François Fleuret</a>।</p>
+<div class="stretch" style="flex-grow:1"></div>
+</section>
+</main>
+</body>
+</html>

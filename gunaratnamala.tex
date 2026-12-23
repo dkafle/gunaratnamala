@@ -1,0 +1,154 @@
+% -*- mode: latex; mode: reftex; mode: auto-fill; coding: utf-8; tex-command: "xelatex" -*-
+% !TEX program = xelatex
+
+\documentclass[oneside,11pt]{memoir}
+
+\input{layout.tex}
+
+\hypersetup{
+  %pdfauthor={xxxxxx},
+  pdftitle={गुणरत्नमाला},
+  %pdfsubject={xxxxxx},
+  %pdfkeywords={xxxxxx},
+  pdfproducer={XeLaTeX},
+  pdfcreator={xelatex},
+}
+
+% Placeholder text: delete once the real text is in
+\newcommand{\nepalidummy}{%
+  यो अनुच्छेद नमूना पाठ हो। पुस्तकको वास्तविक सामग्री तयार भएपछि यसलाई हटाउनुहोस्।
+  यहाँ लेखिएका वाक्यहरूले पृष्ठको बनावट, अक्षरको आकार र पङ्क्तिबीचको दूरी कस्तो
+  देखिन्छ भनेर जाँच्न मद्दत गर्छन्। देवनागरी लिपिका मात्रा, रेफ र संयुक्त अक्षरहरू
+  जस्तै क्ष, त्र, ज्ञ, द्ध, श्र, ह्म र र्‍य ठीकसँग देखिए कि देखिएनन् भनेर पनि यहीँ
+  हेर्न सकिन्छ।\par}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\thispagestyle{empty}
+
+\begin{center}
+
+% Invocation: top of the page, centred
+जयतु श्री सरस्वती माता \\
+नमो ब्रह्ममण्यदेवाय गोब्राह्मणहिताय च। \\
+जगद्धिताय कृष्णाय गोविन्दाय नमो नमः॥
+
+\vspace*{\stretch{1}}
+
+{\hdfamily\color{accent}\Huge गुण-रत्नमाला}
+
+% Same stretch above and below the author block: it sits midway between
+% the title and the bottom lines
+\vspace*{\stretch{1}}
+
+\includegraphics[height=0.4\textheight,keepaspectratio]{krishna-gray.png}   % grayscale copy of krishna.png
+
+\vspace*{\stretch{1}}
+
+% Left / centre / right on one line, with bullets between. The left and
+% right parts get boxes of the same width so the middle one is truly
+% centred.
+\newlength{\edgewidth}%
+लेखक औ प्रकाशक\\
+{\fontsize{14}{17}\selectfont पण्डित श्री जगन्नाथ उपाध्याय गुरागाञी} \\   % 20% larger than 11pt
+
+यो पुस्तक अरुले छपाउन पाउने छैन
+\settowidth{\edgewidth}{तृतीयबार २०००}%
+\noindent\makebox[\linewidth]{%
+  \makebox[\edgewidth][l]{तृतीयबार २०००}\hfill\textbullet\hfill
+  सम्वत् २००८%
+  \hfill\textbullet\hfill\makebox[\edgewidth][r]{मोल १२-००}}
+
+\end{center}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty}
+
+\vspace*{\stretch{1.25}}
+
+यो ई-पुस्तक मोबाइल फोनमा पढ्न मिल्ने गरी तयार गरिएको छ।
+
+\vspace*{\stretch{1}}
+
+\begin{flushright}
+\footnotesize बिटा-\dotdate\today
+\end{flushright}
+
+\vspace*{-3ex}
+
+\newpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Table of contents
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\tableofcontents*
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\chapter*{भूमिका}
+\addcontentsline{toc}{chapter}{भूमिका}
+
+\nepalidummy
+\nepalidummy
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Main matter: page 1 is the first page of Chapter 1
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\mainmatter
+
+\part{पहिलो खण्ड}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{मनुष्य-जन्म}
+\input{chapters/ch-03-manushya-janma.tex}
+
+\chapter{चर्पट मञ्जरी}
+\input{chapters/ch-01-charpat-manjari}
+
+\chapter{दशावतार स्तुति}
+\input{chapters/ch-02-dasavatar-stuti.tex}
+
+\chapter{मनुष्य-जन्म}
+\input{chapters/ch-03-manushya-janma.tex}
+
+\chapter{आलस्यका दोष}
+\input{chapters/ch-04-alashyaka-dos.tex}
+
+\chapter{प्रश्न उत्तर}
+\input{chapters/ch-05-prasna-uttar.tex}
+
+\chapter{ईश्वर-भरोसा भजन}
+\input{chapters/ch-06-ishwor-bharosa.tex}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newpage
+\thispagestyle{empty}
+
+\vspace*{\stretch{1}}
+
+\ifdefined\draft
+\begin{center}
+  {\color{red} (मस्यौदा, वितरण नगर्नुहोस्)}
+\end{center}
+\else
+यो पुस्तक
+\href{https://creativecommons.org/licenses/by-nc-sa/4.0/}{Creative
+  Commons BY-NC-SA 4.0 International License} अन्तर्गत उपलब्ध छ।
+\fi
+
+ढाँचा: \href{https://fleuret.org/francois/}{François Fleuret}।
+
+\vspace*{\stretch{1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\checknbdrafts
+
+\end{document}
